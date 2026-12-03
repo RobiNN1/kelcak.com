@@ -1,0 +1,66 @@
+@import 'tailwindcss' source(none);
+@import 'tailwindcss/theme' theme(inline reference);
+
+@source '../../src/index.php';
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+@theme inline reference {
+    --color-skydark-50: #147ebb;
+    --color-skydark-100: #11699c;
+    --color-skydark-200: #0f5f8d;
+    --color-skydark-300: #0a405f;
+    --color-skydark-400: #09354f;
+    --color-skydark-500: #072b40;
+    --color-skydark-600: #052131;
+    --color-skydark-700: #03131d;
+    --color-skydark-800: #01090e;
+    --color-skydark-900: #000203;
+    --color-skydark-950: #000;
+}
+
+* {
+    transition: all .25s ease-in-out;
+}
+
+#page-indicators > a::before {
+    content: attr(aria-label);
+    position: absolute;
+    font-size: .875rem;
+    top: -5px;
+    right: 20px;
+    white-space: nowrap;
+    display: none;
+}
+
+#page-indicators > a:hover::before {
+    display: block;
+}
+
+#skills .experienced::after,
+#skills .basic-understanding::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid #f0f9ff;
+}
+
+#skills .experienced::after {
+    @apply bg-green-500;
+}
+
+#skills .basic-understanding::after {
+    @apply bg-yellow-500;
+}
